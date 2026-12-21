@@ -1,4 +1,4 @@
-<img src="./assets/banner.svg" width="100%" alt="Dương Trung Nguyên ngồi code và uống cà phê bên sông Sài Gòn về đêm, bạn gái nhảy tung tăng bên cạnh">
+<img src="./assets/banner.svg" width="100%" alt="Dương Trung Nguyên chở bạn gái tới bờ sông Sài Gòn, ngồi code tới đâu thành phố sáng đèn tới đó, rồi cả hai phóng xe đi">
 
 Mình là Nguyên, đang xây dựng VieFlow và học thêm Rust, Tauri. Hướng mình nhắm tới là FDE (Forward Deployed Engineer), AI Engineer và AI Researcher. Các repo còn lại là đồ án và bài tập trên trường.
 
