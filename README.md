@@ -8,7 +8,7 @@ Mình là Nguyên, đang xây dựng VieFlow và học thêm Rust, Tauri. Hướ
 
 Khách nói về hóa đơn và BHYT, lập trình viên nói về endpoint và transaction. Thường thì mỗi bên giữ một bản tài liệu, sửa bên này quên bên kia. VieFlow đặt cả hai lên cùng một sơ đồ: góc nhìn Business là những việc ai cũng hiểu, chuyển sang Tech thì chính bước đó hiện ra API, bảng dữ liệu và cách bảo mật.
 
-<img src="./assets/vieflow-intro.svg" width="100%" alt="Intro VieFlow: dòng sáng chảy qua từng bước thanh toán viện phí với bệnh nhân, robot HIS, cổng BHYT và ngân hàng thao tác, ngả phẳng thành sơ đồ trong app, chạy thử nhánh thanh toán lỗi, bật Tech để thấy API, chuyển sơ đồ thành prompt, dữ liệu RAG và MCP cho AI, rồi giao cho Claude Code làm">
+<img src="./assets/vieflow-intro.svg" width="100%" alt="Intro VieFlow: dòng sáng chảy qua từng bước thanh toán viện phí với bệnh nhân, robot HIS, cổng BHYT và ngân hàng thao tác, ngả phẳng thành sơ đồ trong app, chạy thử nhánh thanh toán lỗi, bật Tech để thấy API, chuyển sơ đồ thành prompt, dữ liệu RAG (sắp có) và MCP cho AI, rồi giao cho Claude Code làm">
 
 **Điểm mạnh**
 
