@@ -6,16 +6,28 @@ Mình là Nguyên, đang xây dựng VieFlow và học thêm Rust, Tauri. Hướ
 
 **Vẽ nghiệp vụ một lần, khách hàng và lập trình viên cùng đọc được.**
 
-Khách nói về hóa đơn và BHYT, lập trình viên nói về endpoint và transaction. VieFlow đặt cả hai lên cùng một sơ đồ. Ở góc nhìn Business, mỗi bước là một việc ai cũng hiểu. Chuyển sang Tech, chính bước đó hiện ra API, bảng dữ liệu và cách bảo mật.
+Khách nói về hóa đơn và BHYT, lập trình viên nói về endpoint và transaction. Thường thì mỗi bên giữ một bản tài liệu, sửa bên này quên bên kia. VieFlow đặt cả hai lên cùng một sơ đồ: góc nhìn Business là những việc ai cũng hiểu, chuyển sang Tech thì chính bước đó hiện ra API, bảng dữ liệu và cách bảo mật.
 
-<img src="./assets/vieflow.png" width="100%" alt="VieFlow đang mô phỏng luồng thanh toán viện phí, bước Tạo mã VietQR">
+<img src="./assets/vieflow-intro.svg" width="100%" alt="Intro VieFlow: dòng sáng chảy qua từng bước thanh toán viện phí với bệnh nhân, robot HIS, cổng BHYT và ngân hàng thao tác, ngả phẳng thành sơ đồ trong app, chạy thử nhánh thanh toán lỗi, bật Tech để thấy API, chuyển sơ đồ thành prompt, dữ liệu RAG và MCP cho AI, rồi giao cho Claude Code làm">
 
-- **Chạy thử trước khi code.** Đi từng bước ngay trước mặt khách, rẽ sang nhánh lỗi khi họ hỏi "nếu thất bại thì sao?", rồi gửi lại một file HTML mở được cả khi không có mạng.
-- **Đọc ngược từ code.** Đưa vào một thư mục code, VieFlow dựng thành luồng, mỗi bước trỏ về đúng file và dòng.
-- **AI phải dẫn nguồn.** Khi dựng luồng từ tài liệu, AI phải kèm câu trích nguyên văn. Câu nào không khớp với tài liệu thì bị đánh dấu là suy đoán.
-- **Nối thẳng với công cụ lập trình.** Cursor và Claude Code đọc, cập nhật sơ đồ qua MCP.
+**Điểm mạnh**
 
-Mỗi dự án là một file `flow.json` nằm trên máy bạn, commit chung với code được.
+- **Sơ đồ chạy được.** Đi từng bước ngay trước mặt khách, rẽ sang nhánh lỗi khi họ hỏi "nếu thất bại thì sao?". Xong thì gửi lại một file HTML mở được khi không có mạng, trong đó chỉ có phần nghiệp vụ, không lộ API hay cơ sở dữ liệu.
+- **Đọc ngược từ code, không tốn token.** Đưa vào một thư mục code, VieFlow phân tích ngay trên máy và dựng thành luồng, mỗi bước trỏ về đúng file và dòng. Code đổi thì quét lại, vị trí và tên bước bạn đã sửa vẫn còn nguyên.
+- **AI phải dẫn nguồn.** Khi dựng luồng từ tài liệu, AI phải kèm câu trích nguyên văn để VieFlow tự đối chiếu. Câu nào không khớp thì bị đánh dấu là suy đoán, kèm danh sách câu cần hỏi lại khách.
+- **Biết nhắc khi thiết kế sai.** Đặt giao dịch ACID lên Redis hay chỉ ghi vào cache, sơ đồ sẽ cảnh báo ngay ở bước đó.
+- **Dữ liệu ở máy bạn.** Mỗi dự án là một file `flow.json`, commit chung với code được. Có thể dùng AI chạy trên máy qua Ollama.
+
+**So với công cụ quen thuộc**
+
+| Công cụ | Hợp nhất để | VieFlow thêm gì |
+| --- | --- | --- |
+| draw.io, Mermaid | Vẽ mọi loại sơ đồ | Mỗi ô là một bước có quy tắc nghiệp vụ, API và dữ liệu, bấm chạy thử được |
+| Figma | Thiết kế màn hình, làm prototype | Phần nằm sau màn hình: ai làm, luật gì, ghi vào bảng nào |
+| IcePanel | Mô tả kiến trúc hệ thống | Đi từ quy trình và tài liệu của khách, rồi mới tới kỹ thuật |
+| Chat với AI | Dựng nhanh bản nháp | Từng bước có nguồn để kiểm tra lại |
+
+VieFlow không thay các công cụ trên. Nó nhập và xuất được draw.io, PlantUML, Mermaid, gắn link Figma vào từng bước, và để Cursor, Claude Code đọc, cập nhật sơ đồ qua MCP.
 
 <sub>Tauri, Rust, React, TypeScript. Đang phát triển, repo private.</sub>
 
